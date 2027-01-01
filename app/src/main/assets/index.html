@@ -102,5 +102,33 @@ document.addEventListener("fullscreenchange",()=>{
   else o.unlock();
 });
 </script>
+<!-- tambahan-v2 -->
+<style>
+#top{overflow:visible;max-height:none}
+#genres{position:absolute;top:4rem;left:0;z-index:20;min-width:12rem;max-height:60vh;overflow-y:auto;background:var(--card);border:1px solid #8886;border-radius:.7rem;padding:.5rem;box-shadow:0 8px 24px #0008}
+#back{display:none;margin-top:.5rem;width:100%}
+body.fokus #top,body.fokus #view h2,body.fokus #view p,body.fokus #parts,body.fokus #close,body.fokus #dl{display:none}
+body.fokus #view{position:sticky;top:env(safe-area-inset-top,0px);z-index:6}
+body.fokus #back{display:block}
+#dl{display:inline-block;margin:.6rem .5rem 0 0;padding:.5rem .8rem;border-radius:.5rem;background:var(--ac);color:#fff;text-decoration:none}
+</style>
+<script>
+// Link unduhan khusus (opsional): "Judul":["link part 1","link part 2"]
+const unduh={};
+const back=document.createElement("button");back.id="back";back.textContent="▼ Tampilkan menu";$("screen").after(back);
+const dl=document.createElement("a");dl.id="dl";dl.textContent="⬇ Download";$("close").before(dl);
+const putar=play;
+play=function(t,n=0){
+  putar(t,n);
+  const u=([].concat(trailer[t]||"")[n]||"").trim();
+  const d=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
+  const link=[].concat(unduh[t]||"")[n]||(d?"https://drive.google.com/uc?export=download&id="+d[1]:/\.mp4(\?|$)/i.test(u)?u:"");
+  dl.hidden=!link;dl.style.display=link?"":"none";
+  if(link)dl.href=link;
+};
+addEventListener("scroll",()=>{if(!$("view").hidden&&scrollY>80)document.body.classList.add("fokus")});
+back.onclick=()=>{document.body.classList.remove("fokus");scrollTo(0,0)};
+$("close").addEventListener("click",()=>document.body.classList.remove("fokus"));
+</script>
 </body>
 </html>
