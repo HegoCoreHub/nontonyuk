@@ -127,8 +127,20 @@ play=function(t,n=0){
   if(link)dl.href=link;
 };
 addEventListener("scroll",()=>{if(!$("view").hidden&&scrollY>80)document.body.classList.add("fokus")});
-back.onclick=()=>{document.body.classList.remove("fokus");scrollTo(0,0)};
+function setMenu(buka){
+  document.body.classList.toggle("menu",buka);
+  $("view").style.top=buka?$("top").offsetHeight+"px":"";
+  if(!buka)$("genres").hidden=true;
+  back.textContent=buka?"▲ Sembunyikan menu":"▼ Tampilkan menu";
+}
+back.onclick=()=>setMenu(!document.body.classList.contains("menu"));
+$("close").addEventListener("click",()=>setMenu(false));
 $("close").addEventListener("click",()=>document.body.classList.remove("fokus"));
 </script>
+<style>
+#top{z-index:8}
+body.fokus.menu #top{display:block}
+body.fokus.menu #close{display:inline-block}
+</style>
 </body>
 </html>
