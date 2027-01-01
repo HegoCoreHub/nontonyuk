@@ -1,0 +1,22 @@
+plugins { id 'com.android.application' }
+def num = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+android {
+    namespace 'com.nontonyuk.app'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.nontonyuk.app'
+        minSdk 24
+        targetSdk 34
+        versionCode num
+        versionName "1.$num"
+        buildConfigField 'String', 'REPO', "\"${System.getenv('GITHUB_REPOSITORY') ?: ''}\""
+    }
+    buildFeatures { buildConfig true }
+    signingConfigs { release {
+        storeFile file('../key.jks')
+        storePassword System.getenv('KEY_PASS')
+        keyAlias 'nonton'
+        keyPassword System.getenv('KEY_PASS')
+    } }
+    buildTypes { release { signingConfig signingConfigs.release } }
+}
