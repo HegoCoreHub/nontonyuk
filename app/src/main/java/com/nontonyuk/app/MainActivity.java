@@ -52,6 +52,10 @@ public class MainActivity extends Activity {
             }
             @Override public void onHideCustomView() { leaveFull(); }
         });
+        web.addJavascriptInterface(new Object() {
+            @JavascriptInterface public int versi() { return BuildConfig.VERSION_CODE; }
+            @JavascriptInterface public void cekUpdate() { runOnUiThread(() -> { manual = true; checkUpdate(); }); }
+        }, "App");
         web.loadUrl(HOME);
         checkUpdate();
     }
@@ -75,6 +79,8 @@ public class MainActivity extends Activity {
         web.evaluateJavascript("window.tutupTonton ? tutupTonton() : false", r -> { if (!"true".equals(r)) finish(); });
     }
 
+    boolean manual;
+
     void checkUpdate() {
         final String base = "https://github.com/" + BuildConfig.REPO + "/releases/latest/download/";
         new Thread(() -> {
@@ -82,7 +88,10 @@ public class MainActivity extends Activity {
                 ByteArrayOutputStream out = new ByteArrayOutputStream();
                 byte[] buf = new byte[1024]; int n;
                 while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
-                if (new JSONObject(out.toString()).getInt("versionCode") <= BuildConfig.VERSION_CODE) return;
+                if (new JSONObject(out.toString()).getInt("versionCode") <= BuildConfig.VERSION_CODE) {
+                    if (manual) runOnUiThread(() -> android.widget.Toast.makeText(this, "Sudah versi terbaru", android.widget.Toast.LENGTH_SHORT).show());
+                    return;
+                }
                 runOnUiThread(() -> {
                     if (isFinishing()) return;
                     new AlertDialog.Builder(this).setTitle("Update tersedia").setMessage("Versi baru NontonYuk sudah ada.")

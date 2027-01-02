@@ -172,5 +172,85 @@ function tutupTonton(){
   return true;
 }
 </script>
+<style id="navigasi-bawah">
+body{padding-bottom:4.5rem}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;background:var(--card);border-top:1px solid #8886}
+#nav button{flex:1;border:0;border-radius:0;padding:.9rem 0;background:none}
+#nav button[aria-pressed=true]{color:var(--ac);font-weight:bold;background:none}
+body.tab-lain #top,body.tab-lain #grid,body.tab-lain #pages,body.tab-lain #none{display:none!important}
+.item{display:block;width:100%;text-align:left;margin-bottom:.5rem}
+.baru{background:var(--ac);color:#fff;border-radius:.3rem;padding:0 .35rem;font-size:.7rem;margin-left:.4rem}
+</style>
+<script>
+const isi=document.createElement("section");isi.id="tab";
+const nav=document.createElement("nav");nav.id="nav";
+document.querySelector("main").append(isi);document.body.append(nav);
+let semua=[],tab="Beranda";
+try{semua=JSON.parse(localStorage.getItem("film"))||[]}catch(e){}
+
+const baru=d=>{const u=(Date.now()-Date.parse(d))/864e5;return u>-1&&u<7};
+const tanggal=f=>[].concat(f.tanggal||[]);
+const label=()=>{const s=document.createElement("span");s.className="baru";s.textContent="BARU";return s};
+const buat=(tag,teks,aksi)=>{const e=document.createElement(tag);e.textContent=teks;if(aksi)e.onclick=aksi;return e};
+function buka(f,n){
+  $("view").hidden=false;$("vt").textContent=f.judul;$("vd").textContent="Genre: "+f.genre;play(f.judul,n);
+}
+function terbaru(){
+  const daftar=[];
+  for(const f of semua)tanggal(f).forEach((d,n)=>daftar.push({f,n,d}));
+  daftar.sort((x,y)=>String(y.d).localeCompare(String(x.d)));
+  isi.replaceChildren(buat("h2","Terbaru"));
+  if(!daftar.length)isi.append(buat("p","Belum ada video bertanggal."));
+  for(const {f,n,d} of daftar){
+    const part=[].concat(f.video||"").length>1?" · Part "+(n+1):"";
+    const b=buat("button",f.judul+part,()=>buka(f,n));b.className="item";
+    if(baru(d))b.append(label());
+    b.append(buat("small",d));isi.append(b);
+  }
+}
+function tema(t){
+  if(t)document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme;
+  try{localStorage.setItem("tema",t)}catch(e){}
+}
+function pengaturan(){
+  isi.replaceChildren(buat("h2","Pengaturan"),buat("p","Tema"));
+  for(const [nama,t] of [["Ikuti HP",""],["Terang","light"],["Gelap","dark"]]){
+    const b=buat("button",nama,()=>tema(t));b.className="item";isi.append(b);
+  }
+  if(window.App){
+    const b=buat("button","Cek update",()=>App.cekUpdate());b.className="item";
+    isi.append(buat("p","Aplikasi"),b,buat("p","Versi 1."+App.versi()));
+  }
+}
+function pindah(t){
+  tab=t;
+  document.body.classList.toggle("tab-lain",t!=="Beranda");
+  isi.replaceChildren();
+  if(t==="Terbaru")terbaru();
+  if(t==="Pengaturan")pengaturan();
+  for(const b of nav.children)b.setAttribute("aria-pressed",b.textContent===t);
+  scrollTo(0,0);
+}
+for(const t of ["Beranda","Terbaru","Pengaturan"])nav.append(buat("button",t,()=>pindah(t)));
+
+const gambarLama=draw;
+draw=function(){
+  gambarLama();
+  for(const k of $("grid").children){
+    const f=semua.find(x=>x.judul===k.lastChild.firstChild.textContent);
+    if(f&&tanggal(f).some(baru))k.lastChild.append(label());
+  }
+};
+const pakaiLama=pakai;
+pakai=function(l){semua=l;pakaiLama(l);if(tab==="Terbaru")terbaru()};
+const tutupLama=tutupTonton;
+tutupTonton=function(){
+  if(tutupLama())return true;
+  if(tab!=="Beranda"){pindah("Beranda");return true}
+  return false;
+};
+try{const t=localStorage.getItem("tema");if(t)tema(t)}catch(e){}
+pindah("Beranda");draw();
+</script>
 </body>
 </html>
