@@ -32,7 +32,6 @@ img.poster{width:100%;height:auto;display:block;object-fit:cover}
 <main>
 <div id="top"><header><button id="menu" aria-label="Menu genre" aria-expanded="false" aria-controls="genres">☰</button><h1>NontonYuk</h1></header>
 <input id="q" type="search" placeholder="Cari judul…" aria-label="Cari judul">
-<a href="https://appassets.androidplatform.net/pilih" style="display:inline-block;margin-bottom:.8rem;color:var(--ac)">📂 Buka video dari HP</a>
 <nav id="genres" hidden></nav></div>
 <section id="view" hidden><div id="screen">▶<br>Video belum dipasang</div><h2 id="vt"></h2><p id="vd"></p><button id="close">Tutup</button></section>
 <div id="grid"></div>
@@ -232,6 +231,7 @@ function pindah(t){
   scrollTo(0,0);
 }
 for(const t of ["Beranda","Terbaru","Pengaturan"])nav.append(buat("button",t,()=>pindah(t)));
+nav.append(buat("button","Video HP",()=>{location.href="https://appassets.androidplatform.net/pilih"}));
 
 const gambarLama=draw;
 draw=function(){
