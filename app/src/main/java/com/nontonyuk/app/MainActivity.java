@@ -24,8 +24,13 @@ public class MainActivity extends Activity {
         web.getSettings().setDomStorageEnabled(true);
         web.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
+                if (r.getUrl().toString().equals(HOME + "pilih")) {
+                    Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("video/*");
+                    try { startActivityForResult(i, 7); } catch (Exception ignored) { }
+                    return true;
+                }
                 if (!r.isForMainFrame() || r.getUrl().toString().startsWith(HOME)) return false;
-                try { startActivity(new Intent(Intent.ACTION_VIEW, r.getUrl())); } catch (Exception ignored) { }
+                startActivity(new Intent(MainActivity.this, BrowserActivity.class).setData(r.getUrl()));
                 return true;
             }
             @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
@@ -49,6 +54,11 @@ public class MainActivity extends Activity {
         });
         web.loadUrl(HOME);
         checkUpdate();
+    }
+
+    @Override protected void onActivityResult(int kode, int hasil, Intent data) {
+        if (kode == 7 && hasil == RESULT_OK && data != null)
+            startActivity(new Intent(this, PlayerActivity.class).setData(data.getData()));
     }
 
     void leaveFull() {
