@@ -1,39 +1,45 @@
 [
   {
-    "judul": "Biohazard: Death Island",
+    "judul": "Hitori Tsuma",
     "genre": "Animasi",
     "poster": "posters/1.jpg",
-    "video": "",
+    "sinopsis": "Paragraf pertama.\n\nParagraf kedua.",
+    "video": "https://www.blogger.com/video.g?token=AD6v5dy7rjKFcr-mhK_pGAPLmWXnoSEmXODiFf8d-L18zwV7sWwJD-Ge1rQptoj2oU615Yc8qbZna-t7DnFZxNC9teZnjvL0--C5AUJkTnnahFrZCuNdzwnk7tX1Ews7HpUUjlEs8xA&origin=testerhegocorevidio.blogspot.com",
     "unduh": ["https://pixeldrain.com/u/iPe4W6Bn", "unduh part 2"]
   },
   {
     "judul": "Resident Evil",
     "genre": "Horor",
     "poster": "posters/2.jpg",
+    "sinopsis": "Paragraf pertama.\n\nParagraf kedua.",
     "video": ""
   },
   {
     "judul": "Resident Evil: The Final Chapter",
     "genre": "Aksi",
     "poster": "posters/3.jpg",
+    "sinopsis": "Paragraf pertama.\n\nParagraf kedua.",
     "video": "https://www.youtube.com/watch?v=jbtmW3ydOkU"
   },
   {
     "judul": "Resident Evil: Retribution",
     "genre": "Aksi",
     "poster": "posters/4.jpg",
+    "sinopsis": "Paragraf pertama.\n\nParagraf kedua.",
     "video": ""
   },
   {
     "judul": "Biohazard: Vendetta",
     "genre": "Animasi",
     "poster": "posters/5.jpg",
+    "sinopsis": "Paragraf pertama.\n\nParagraf kedua.",
     "video": "https://www.youtube.com/watch?v=Uw2Styd2RAU"
   },
   {
     "judul": "Resident Evil: Degeneration",
     "genre": "Animasi",
     "poster": "posters/6.jpg",
+    "sinopsis": "Paragraf pertama.\n\nParagraf kedua.",
     "video": ""
   }
 ]

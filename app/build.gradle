@@ -1,10 +1,10 @@
 plugins { id 'com.android.application' }
 def num = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
 android {
-    namespace 'com.nontonyuk.app'
+    namespace 'com.hegocoreplay.care'
     compileSdk 35
     defaultConfig {
-        applicationId 'com.nontonyuk.app'
+        applicationId 'com.hegocoreplay.care'
         minSdk 24
         targetSdk 34
         versionCode num

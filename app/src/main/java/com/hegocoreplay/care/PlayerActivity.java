@@ -1,4 +1,4 @@
-package com.nontonyuk.app;
+package com.hegocoreplay.care;
 
 import android.app.Activity;
 import android.os.Bundle;
