@@ -305,5 +305,12 @@ tf.insertAdjacentHTML("afterbegin",'<svg viewBox="0 0 24 24" aria-hidden="true">
 tf.setAttribute("aria-pressed",false);
 $("nav").append(tf);
 </script>
+<script id="muat-sinopsis">
+const sinopsis=document.createElement("p");sinopsis.style.whiteSpace="pre-line";$("vd").after(sinopsis);
+new MutationObserver(()=>{
+  const f=semua.find(x=>x.judul===$("vt").textContent);
+  sinopsis.textContent=f&&f.sinopsis||"";
+}).observe($("vt"),{childList:true,characterData:true,subtree:true});
+</script>
 </body>
 </html>
