@@ -269,5 +269,41 @@ for(const b of $("nav").children){
   if(d)b.insertAdjacentHTML("afterbegin",'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>');
 }
 </script>
+<style id="favorit">
+#nav button:nth-child(3){order:1}
+#suka{display:inline-block;margin:.6rem .5rem 0 0}
+.petak{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem}
+</style>
+<script>
+let favs=[];
+try{favs=JSON.parse(localStorage.getItem("favorit"))||[]}catch(e){}
+const suka=document.createElement("button");suka.id="suka";$("vd").after(suka);
+const tandai=()=>{suka.textContent=favs.includes($("vt").textContent)?"♥ Hapus dari Favorit":"♡ Tambah ke Favorit"};
+new MutationObserver(tandai).observe($("vt"),{childList:true,characterData:true,subtree:true});
+function daftarFavorit(){
+  const petak=document.createElement("div");petak.className="petak";
+  for(const f of semua.filter(x=>favs.includes(x.judul))){
+    const b=buat("button","",()=>buka(f,0));b.className="card";
+    const img=document.createElement("img");img.className="poster";img.src=new URL(f.poster,BASE).href;img.alt="";
+    const ket=buat("div",f.judul);ket.append(buat("small",f.genre));
+    b.append(img,ket);petak.append(b);
+  }
+  isi.replaceChildren(buat("h2","Favorit"),petak.children.length?petak:buat("p","Belum ada film favorit."));
+}
+suka.onclick=()=>{
+  const t=$("vt").textContent;
+  favs=favs.includes(t)?favs.filter(x=>x!==t):[...favs,t];
+  try{localStorage.setItem("favorit",JSON.stringify(favs))}catch(e){}
+  tandai();if(tab==="Favorit")daftarFavorit();
+};
+const pindahLama=pindah;
+pindah=function(t){pindahLama(t);if(t==="Favorit")daftarFavorit()};
+const pakaiFav=pakai;
+pakai=function(l){pakaiFav(l);if(tab==="Favorit")daftarFavorit()};
+const tf=buat("button","Favorit",()=>pindah("Favorit"));
+tf.insertAdjacentHTML("afterbegin",'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg>');
+tf.setAttribute("aria-pressed",false);
+$("nav").append(tf);
+</script>
 </body>
 </html>
