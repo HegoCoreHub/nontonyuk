@@ -70,7 +70,10 @@ public class MainActivity extends Activity {
         done.onCustomViewHidden();
     }
 
-    @Override public void onBackPressed() { if (full != null) leaveFull(); else super.onBackPressed(); }
+    @Override public void onBackPressed() {
+        if (full != null) { leaveFull(); return; }
+        web.evaluateJavascript("window.tutupTonton ? tutupTonton() : false", r -> { if (!"true".equals(r)) finish(); });
+    }
 
     void checkUpdate() {
         final String base = "https://github.com/" + BuildConfig.REPO + "/releases/latest/download/";

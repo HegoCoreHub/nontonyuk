@@ -120,7 +120,7 @@ play=function(t,n=0){
   dl.hidden=!link;dl.style.display=link?"":"none";
   if(link)dl.href=link;
 };
-addEventListener("scroll",()=>{if(!$("view").hidden&&scrollY>80)document.body.classList.add("fokus")});
+
 function setMenu(buka){
   document.body.classList.toggle("menu",buka);
   $("view").style.top=buka?$("top").offsetHeight+"px":"";
@@ -152,6 +152,25 @@ fetch(BASE+"film.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(
   pakai(l);
   try{localStorage.setItem("film",JSON.stringify(l))}catch(e){}
 }).catch(()=>{if(!data.length){$("none").textContent="Daftar film gagal dimuat. Cek internet lalu buka ulang.";$("none").hidden=false}});
+</script>
+<style id="halaman-tonton">
+#view:not([hidden]){position:fixed;inset:0;z-index:30;overflow-y:auto;margin:0;border-radius:0;background:var(--bg);padding:0 1rem 2rem}
+#view #screen{position:sticky;top:0;z-index:1;margin:0 -1rem;border-radius:0}
+#view #close{margin:.6rem 0}
+#back{display:none!important}
+</style>
+<script>
+$("view").prepend($("close"));
+$("close").textContent="← Kembali";
+new MutationObserver(()=>{
+  document.body.style.overflow=$("view").hidden?"":"hidden";
+  $("view").scrollTop=0;
+}).observe($("view"),{attributes:true,attributeFilter:["hidden"]});
+function tutupTonton(){
+  if($("view").hidden)return false;
+  $("close").click();
+  return true;
+}
 </script>
 </body>
 </html>
