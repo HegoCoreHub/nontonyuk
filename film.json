@@ -1,0 +1,38 @@
+[
+  {
+    "judul": "Biohazard: Death Island",
+    "genre": "Animasi",
+    "poster": "posters/1.jpg",
+    "video": ""
+  },
+  {
+    "judul": "Resident Evil",
+    "genre": "Horor",
+    "poster": "posters/2.jpg",
+    "video": ""
+  },
+  {
+    "judul": "Resident Evil: The Final Chapter",
+    "genre": "Aksi",
+    "poster": "posters/3.jpg",
+    "video": "https://www.youtube.com/watch?v=jbtmW3ydOkU"
+  },
+  {
+    "judul": "Resident Evil: Retribution",
+    "genre": "Aksi",
+    "poster": "posters/4.jpg",
+    "video": ""
+  },
+  {
+    "judul": "Biohazard: Vendetta",
+    "genre": "Animasi",
+    "poster": "posters/5.jpg",
+    "video": "https://www.youtube.com/watch?v=Uw2Styd2RAU"
+  },
+  {
+    "judul": "Resident Evil: Degeneration",
+    "genre": "Animasi",
+    "poster": "posters/6.jpg",
+    "video": ""
+  }
+]

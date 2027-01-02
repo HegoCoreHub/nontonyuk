@@ -21,6 +21,7 @@ public class MainActivity extends Activity {
         web = new WebView(this);
         setContentView(web);
         web.getSettings().setJavaScriptEnabled(true);
+        web.getSettings().setDomStorageEnabled(true);
         web.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
                 if (!r.isForMainFrame() || r.getUrl().toString().startsWith(HOME)) return false;

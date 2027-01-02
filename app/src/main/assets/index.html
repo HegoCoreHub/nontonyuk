@@ -40,16 +40,9 @@ img.poster{width:100%;height:auto;display:block;object-fit:cover}
 </main>
 <script>
 // Ganti daftar ini dengan video Anda sendiri
-const data=[["Biohazard: Death Island","Animasi","posters/1.jpg"],["Resident Evil","Horor","posters/2.jpg"],["Resident Evil: The Final Chapter","Aksi","posters/3.jpg"],["Resident Evil: Retribution","Aksi","posters/4.jpg"],["Biohazard: Vendetta","Animasi","posters/5.jpg"],["Resident Evil: Degeneration","Animasi","posters/6.jpg"]];
+const data=[];
 // Trailer: tempel tautan YouTube di sini, sesuai judul
-const trailer={
- "Biohazard: Death Island":"",
- "Resident Evil":"",
- "Resident Evil: The Final Chapter":"https://www.youtube.com/watch?v=jbtmW3ydOkU",
- "Resident Evil: Retribution":"",
- "Biohazard: Vendetta":"https://www.youtube.com/watch?v=Uw2Styd2RAU",
- "Resident Evil: Degeneration":""
-};
+const trailer={};
 // Film dengan beberapa part: "Judul":["link part 1","link part 2"]
 function play(t,n=0){
   const list=[].concat(trailer[t]||"");
@@ -86,10 +79,10 @@ function draw(){
   return b}));
  $("none").hidden=list.length>0;
 }
-["Semua",...new Set(data.map(d=>d[1]))].forEach(g=>{
+function isiGenre(){$("genres").replaceChildren();["Semua",...new Set(data.map(d=>d[1]))].forEach(g=>{
  const b=document.createElement("button");b.textContent=g;b.setAttribute("aria-pressed",g===genre);
  b.onclick=()=>{genre=g;[...$("genres").children].forEach(x=>x.setAttribute("aria-pressed",x===b));toggle(false);page=1;draw()};
- $("genres").append(b)});
+ $("genres").append(b)});}
 function toggle(open){$("genres").hidden=!open;$("menu").setAttribute("aria-expanded",open)}
 $("menu").onclick=()=>toggle($("genres").hidden);
 $("q").oninput=()=>{page=1;draw()};$("close").onclick=()=>{$("view").hidden=true;$("screen").innerHTML=""};draw();
@@ -142,5 +135,22 @@ $("close").addEventListener("click",()=>document.body.classList.remove("fokus"))
 body.fokus.menu #top{display:block}
 body.fokus.menu #close{display:inline-block}
 </style>
+<script id="muat-film">
+const BASE="https://raw.githubusercontent.com/HegoCoreHub/nontonyuk/main/";
+function pakai(list){
+  data.length=0;
+  for(const f of list){
+    data.push([f.judul,f.genre,new URL(f.poster,BASE).href]);
+    trailer[f.judul]=f.video||"";
+    unduh[f.judul]=f.unduh||"";
+  }
+  isiGenre();draw();
+}
+try{const s=localStorage.getItem("film");if(s)pakai(JSON.parse(s))}catch(e){}
+fetch(BASE+"film.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(l=>{
+  pakai(l);
+  try{localStorage.setItem("film",JSON.stringify(l))}catch(e){}
+}).catch(()=>{if(!data.length){$("none").textContent="Daftar film gagal dimuat. Cek internet lalu buka ulang.";$("none").hidden=false}});
+</script>
 </body>
 </html>
